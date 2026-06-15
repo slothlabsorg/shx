@@ -1,0 +1,45 @@
+{
+  "name": "@slothlabs/shx",
+  "version": "0.1.0",
+  "description": "Type-safe, zero-dependency shell runner with safe-by-default interpolation and typed output parsers.",
+  "type": "module",
+  "license": "MIT",
+  "author": "SlothLabs",
+  "homepage": "https://github.com/SlothLabs/shx#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SlothLabs/shx.git"
+  },
+  "keywords": [
+    "shell",
+    "exec",
+    "child-process",
+    "typescript",
+    "devops",
+    "cli",
+    "spawn"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "node --test test/*.test.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,39 @@
+[package]
+name = "shx"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Type-safe shell runner with safe-by-default interpolation (no shell, no injection) and typed output parsers."
+license = "MIT"
+repository = "https://github.com/SlothLabs/shx"
+homepage = "https://github.com/SlothLabs/shx"
+documentation = "https://docs.rs/shx"
+readme = "README.md"
+keywords = ["shell", "exec", "subprocess", "command", "devops"]
+categories = ["command-line-utilities", "os", "development-tools"]
+exclude = [".github/*"]
+
+[lib]
+name = "shx"
+path = "src/lib.rs"
+
+[features]
+default = []
+serde = ["dep:serde", "dep:serde_json"]
+
+[dependencies]
+wait-timeout = "0.2"
+serde = { version = "1", optional = true }
+serde_json = { version = "1", optional = true }
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[package.metadata.docs.rs]
+all-features = true
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
