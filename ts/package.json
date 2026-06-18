@@ -5,10 +5,14 @@
   "type": "module",
   "license": "MIT",
   "author": "SlothLabs",
-  "homepage": "https://github.com/SlothLabs/shx#readme",
+  "homepage": "https://github.com/slothlabsorg/shx#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SlothLabs/shx.git"
+    "url": "git+https://github.com/slothlabsorg/shx.git",
+    "directory": "ts"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": [
     "shell",

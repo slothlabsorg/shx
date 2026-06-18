@@ -34,11 +34,11 @@ val files  = sh("git", "ls-files").lines()
 
 ## Implementations
 
-| Language   | Path                 | Install                       | Concurrency / timeout            |
-|------------|----------------------|-------------------------------|----------------------------------|
-| Rust       | [`rust/`](rust/)     | `cargo add shx`               | watcher thread + `wait-timeout`  |
-| TypeScript | [`ts/`](ts/)         | `npm i @slothlabs/shx`        | `AbortSignal` + timer (zero deps)|
-| Kotlin/JVM | [`kotlin/`](kotlin/) | `com.slothlabs:shx`           | coroutines (`withTimeoutOrNull`) |
+| Language   | Path                 | Install (see [Install](#install)) | Concurrency / timeout            |
+|------------|----------------------|-----------------------------------|----------------------------------|
+| Rust       | [`rust/`](rust/)     | `cargo add shx --git …`           | watcher thread + `wait-timeout`  |
+| TypeScript | [`ts/`](ts/)         | `npm i @slothlabs/shx`            | `AbortSignal` + timer (zero deps)|
+| Kotlin/JVM | [`kotlin/`](kotlin/) | JitPack `com.github.slothlabsorg:shx` | coroutines (`withTimeoutOrNull`) |
 
 Each exposes the same surface: a command builder configuring `cwd`, `env`,
 `timeout`, `stdin`, allowed exit codes, and a no-throw mode; parser methods
@@ -51,6 +51,55 @@ builder + `cmd!` macro, Kotlin varargs/lists. All preserve the one-value =
 one-argument safety boundary.
 
 See each subdirectory's README for the language-specific API.
+
+## Install
+
+### Rust (from git)
+
+The crate name `shx` is taken on crates.io, so the immediate path is git:
+
+```bash
+cargo add shx --git https://github.com/slothlabsorg/shx --features serde
+```
+
+or in `Cargo.toml`:
+
+```toml
+[dependencies]
+shx = { git = "https://github.com/slothlabsorg/shx", features = ["serde"] }
+```
+
+```rust
+use shx::Cmd;
+```
+
+The `serde` feature enables `.json()`. (Publishing to crates.io requires
+renaming the package — see [RELEASING.md](RELEASING.md).)
+
+### Kotlin/JVM (JitPack)
+
+```kotlin
+repositories {
+    mavenCentral()
+    maven("https://jitpack.io")
+}
+
+dependencies {
+    implementation("com.github.slothlabsorg:shx:0.1.0")
+}
+```
+
+Requires JDK 17+. (A GitHub Packages coordinate `com.slothlabs:shx` is also
+published on `jvm-v*` tags.)
+
+### TypeScript / Node (npm)
+
+```bash
+npm i @slothlabs/shx
+```
+
+Requires Node ≥ 22.6. Published on `npm-v*` tags; see
+[RELEASING.md](RELEASING.md).
 
 ## License
 

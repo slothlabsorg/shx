@@ -1,0 +1,29 @@
+name: release-npm
+
+# Publishes @slothlabs/shx to npmjs on an `npm-v*` tag (e.g. npm-v0.1.0).
+# Uses npm provenance, which requires the id-token permission.
+on:
+  push:
+    tags:
+      - "npm-v*"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: "https://registry.npmjs.org"
+      - run: npm ci
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

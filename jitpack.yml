@@ -1,0 +1,14 @@
+# JitPack build config for the Kotlin/JVM implementation.
+#
+# JitPack builds straight from a git tag — no token or workflow needed.
+# Consume it with:
+#   repositories { maven("https://jitpack.io") }
+#   dependencies { implementation("com.github.slothlabsorg:shx:0.1.0") }
+#
+# The Gradle project lives in the `kotlin/` subdirectory, so the install step
+# cd's into it and publishes to the local Maven repo that JitPack harvests.
+# $VERSION is supplied by JitPack from the git tag (e.g. 0.1.0).
+jdk:
+  - openjdk17
+install:
+  - cd kotlin && ./gradlew publishToMavenLocal -Pversion=$VERSION -x test

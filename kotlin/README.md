@@ -52,14 +52,19 @@ sh("echo", null)                          // throws IllegalArgumentException
 
 ```kotlin
 // build.gradle.kts
-repositories { mavenCentral() }
+repositories {
+    mavenCentral()
+    maven("https://jitpack.io")
+}
 
 dependencies {
-    implementation("com.slothlabs:shx:0.1.0")
+    implementation("com.github.slothlabsorg:shx:0.1.0")
 }
 ```
 
-Requires JDK 17+.
+Requires JDK 17+. Built by [JitPack](https://jitpack.io) straight from a git
+tag. A GitHub Packages coordinate (`com.slothlabs:shx`) is also published on
+`jvm-v*` tags — see [RELEASING.md](../RELEASING.md).
 
 ## Running commands
 

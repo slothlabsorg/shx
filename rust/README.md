@@ -56,11 +56,24 @@ assert_eq!(c.argv(), &["git", "log", "HEAD~3"]);
 
 ## Install
 
+The crate name `shx` is taken on crates.io, so install from git (this keeps the
+`use shx::...` import):
+
 ```bash
-cargo add shx
-# JSON parsing (.json::<T>()) lives behind a feature:
-cargo add shx --features serde
+cargo add shx --git https://github.com/slothlabsorg/shx
+# JSON parsing (.json::<T>()) lives behind the `serde` feature:
+cargo add shx --git https://github.com/slothlabsorg/shx --features serde
 ```
+
+or in `Cargo.toml`:
+
+```toml
+[dependencies]
+shx = { git = "https://github.com/slothlabsorg/shx", features = ["serde"] }
+```
+
+Publishing to crates.io requires renaming the package (because `shx` is taken);
+see [RELEASING.md](../RELEASING.md).
 
 ## Running commands
 

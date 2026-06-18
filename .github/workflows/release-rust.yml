@@ -1,0 +1,23 @@
+name: release-rust
+
+# Publishes the Rust crate to crates.io on a `rust-v*` tag (e.g. rust-v0.1.0).
+#
+# IMPORTANT: the crate name `shx` is TAKEN on crates.io. Before the first
+# publish you MUST rename the published package in rust/Cargo.toml (and, if you
+# want the import path to change too, the [lib] name) — e.g. to
+# `slothlabs-shx` (import becomes `slothlabs_shx`). `cargo publish` will fail
+# with a name-collision error otherwise. See RELEASING.md ("crates.io").
+on:
+  push:
+    tags:
+      - "rust-v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: cargo publish
+        working-directory: rust
+        run: cargo publish --token ${{ secrets.CARGO_REGISTRY_TOKEN }}

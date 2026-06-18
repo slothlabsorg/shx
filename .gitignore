@@ -1,2 +1,6 @@
 .DS_Store
 *.log
+
+# Rust workspace (lock + build output live at the workspace root)
+/target
+/Cargo.lock

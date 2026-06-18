@@ -1,12 +1,21 @@
+# NOTE: the crate name `shx` is TAKEN on crates.io. It is kept here so that
+# consuming via git works ergonomically NOW:
+#     cargo add shx --git https://github.com/slothlabsorg/shx --features serde
+#     use shx::Cmd;
+# To PUBLISH to crates.io you MUST rename the published package, because `shx`
+# is already taken. Uncomment the `name` below (and comment out `name = "shx"`):
+#     name = "slothlabs-shx"   # crates.io publish name; import becomes `slothlabs_shx`
+# See RELEASING.md ("crates.io") for the full procedure.
 [package]
 name = "shx"
+# name = "slothlabs-shx"  # <-- crates.io publish name (shx is taken; import: slothlabs_shx)
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.74"
 description = "Type-safe shell runner with safe-by-default interpolation (no shell, no injection) and typed output parsers."
 license = "MIT"
-repository = "https://github.com/SlothLabs/shx"
-homepage = "https://github.com/SlothLabs/shx"
+repository = "https://github.com/slothlabsorg/shx"
+homepage = "https://github.com/slothlabsorg/shx"
 documentation = "https://docs.rs/shx"
 readme = "README.md"
 keywords = ["shell", "exec", "subprocess", "command", "devops"]

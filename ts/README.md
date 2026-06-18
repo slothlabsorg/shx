@@ -44,7 +44,8 @@ non-scalar values throw rather than silently stringify.
 npm install @slothlabs/shx
 ```
 
-Requires Node ≥ 22.6.
+Requires Node ≥ 22.6. Published to npm on `npm-v*` tags — see
+[RELEASING.md](../RELEASING.md).
 
 ## Running commands
 
