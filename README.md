@@ -85,7 +85,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.slothlabsorg:shx:0.1.0")
+    implementation("com.github.slothlabsorg:shx:v0.1.0")
 }
 ```
 

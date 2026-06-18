@@ -95,7 +95,7 @@ subproject and `publishToMavenLocal`. Consumers add the JitPack repo:
 
 ```kotlin
 repositories { maven("https://jitpack.io") }
-dependencies { implementation("com.github.slothlabsorg:shx:0.1.0") }
+dependencies { implementation("com.github.slothlabsorg:shx:v0.1.0") }
 ```
 
 The coordinate group is derived from the GitHub org (`com.github.slothlabsorg`),
